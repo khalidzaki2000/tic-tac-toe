@@ -5,6 +5,8 @@ let x = window.innerWidth - 90;
 let lastTrailX = x;
 let walkSpeed = 0.7;
 let isBusy = false;
+let isCelebrating = false;
+let celebrationId = 0;
 let nextEventAt = Date.now() + randomBetween(2500, 5000);
 
 function randomBetween(min, max) {
@@ -28,6 +30,21 @@ function dropSnowPuff() {
   snowTrail.appendChild(puff);
 
   setTimeout(() => puff.remove(), 6000);
+}
+
+function clearActionClasses() {
+  snowman.classList.remove(
+    "snowman--walking",
+    "snowman--look-left",
+    "snowman--look-right",
+    "snowman--look-up",
+    "snowman--celebrate",
+    "snowman--bend",
+    "snowman--nose-fallen",
+    "snowman--arm-fallen",
+    "snowman--fix-nose",
+    "snowman--fix-arm",
+  );
 }
 
 async function doLookAround() {
@@ -85,13 +102,43 @@ async function triggerRandomAction() {
     await doDropAndFix("snowman--arm-fallen");
   }
 
+  if (isCelebrating) return;
+
   walkSpeed = randomBetween(0.45, 0.95);
   nextEventAt = Date.now() + randomBetween(2500, 6000);
   isBusy = false;
 }
 
+export async function celebrateSnowman() {
+  if (!snowman || isCelebrating) return;
+
+  const currentId = ++celebrationId;
+  isCelebrating = true;
+  isBusy = true;
+  clearActionClasses();
+  snowman.classList.add("snowman--celebrate");
+  await wait(1400);
+  if (currentId !== celebrationId) return;
+  snowman.classList.remove("snowman--celebrate");
+  const fallenPart =
+    Math.random() < 0.5 ? "snowman--nose-fallen" : "snowman--arm-fallen";
+  await doDropAndFix(fallenPart);
+  if (currentId !== celebrationId) return;
+  snowman.classList.add("snowman--celebrate");
+}
+
+export function resetSnowmanCelebration() {
+  if (!snowman || !isCelebrating) return;
+
+  celebrationId++;
+  isCelebrating = false;
+  clearActionClasses();
+  isBusy = false;
+  nextEventAt = Date.now() + randomBetween(2500, 6000);
+}
+
 function step() {
-  if (!isBusy) {
+  if (!isBusy && !isCelebrating) {
     snowman.classList.add("snowman--walking");
     x -= walkSpeed;
 

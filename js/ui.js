@@ -1,5 +1,6 @@
 import { PLAYERS } from "./game.js";
 import { launchFireworks } from "./fireworks.js";
+import { celebrateSnowman, resetSnowmanCelebration } from "./snowman.js";
 
 const menuView = document.getElementById("menu-view");
 const gameView = document.getElementById("game-view");
@@ -41,6 +42,7 @@ export function render(appState) {
 
   if (isMenu) {
     celebratedThisGame = false;
+    resetSnowmanCelebration();
 
     modeButtons.forEach((btn) => {
       const isSelected = btn.dataset.mode === appState.selectedMode;
@@ -67,8 +69,10 @@ export function render(appState) {
   if (humanWon && !celebratedThisGame) {
     celebratedThisGame = true;
     launchFireworks();
+    celebrateSnowman();
   } else if (!game.isGameOver) {
     celebratedThisGame = false;
+    resetSnowmanCelebration();
   }
 
   const winSet = new Set(game.winningLine || []);

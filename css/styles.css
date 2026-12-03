@@ -528,6 +528,29 @@ body {
   transform: translate(-40px, 0px) rotate(175deg);
   z-index: 3;
 }
+ .snowman--celebrate .snowman-hat,
+.snowman--celebrate .snowman-head,
+.snowman--celebrate .snowman-scarf,
+.snowman--celebrate .snowman-body {
+  animation: celebrate-jump 0.35s ease-in-out infinite alternate;
+}
+
+.snowman--celebrate .snowman-arm--left {
+  transform: translateY(-4px) rotate(50deg);
+}
+
+.snowman--celebrate .snowman-arm--right {
+  transform: translateY(-4px) rotate(-50deg);
+}
+
+@keyframes celebrate-jump {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-18px);
+  }
+}
 
 .wind-svg {
   position: fixed;
