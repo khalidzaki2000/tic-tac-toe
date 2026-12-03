@@ -1,8 +1,6 @@
 const snowman = document.getElementById("snowman");
 const snowTrail = document.getElementById("snow-trail");
 
-const TRAIL_SPACING = 28;
-
 let x = window.innerWidth - 90;
 let lastTrailX = x;
 let walkSpeed = 0.7;
@@ -17,10 +15,16 @@ function wait(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-function dropSnowPuff(posX) {
+function getTrailSpacing() {
+  return window.innerWidth <= 1024 ? 18 : 28;
+}
+
+function dropSnowPuff() {
   const puff = document.createElement("span");
   puff.className = "snow-puff";
-  puff.style.left = `${posX + 34}px`;
+
+  const rect = snowman.getBoundingClientRect();
+  puff.style.left = `${rect.right - 10}px`;
   snowTrail.appendChild(puff);
 
   setTimeout(() => puff.remove(), 6000);
@@ -91,8 +95,8 @@ function step() {
     snowman.classList.add("snowman--walking");
     x -= walkSpeed;
 
-    if (lastTrailX - x >= TRAIL_SPACING) {
-      dropSnowPuff(x);
+    if (lastTrailX - x >= getTrailSpacing()) {
+      dropSnowPuff();
       lastTrailX = x;
     }
 
