@@ -1,17 +1,24 @@
-import { PLAYERS } from './game.js';
-import { launchFireworks } from './fireworks.js';
+import { PLAYERS } from "./game.js";
+import { launchFireworks } from "./fireworks.js";
 
-const menuView = document.getElementById('menu-view');
-const gameView = document.getElementById('game-view');
-const statusEl = document.getElementById('game-status');
-const cells = Array.from(document.querySelectorAll('.cell[data-index]'));
+const menuView = document.getElementById("menu-view");
+const gameView = document.getElementById("game-view");
+const statusEl = document.getElementById("game-status");
+const difficultySection = document.getElementById("difficulty-section");
+const modeButtons = Array.from(
+  document.querySelectorAll('[data-action="select-mode"]'),
+);
+const difficultyButtons = Array.from(
+  document.querySelectorAll('[data-action="select-difficulty"]'),
+);
+const cells = Array.from(document.querySelectorAll(".cell[data-index]"));
 
 let celebratedThisGame = false;
 
 function getStatusText(game, isAiThinking) {
   if (game.winner) {
-    if (game.mode === 'pvc' && game.winner === PLAYERS.O) {
-      return 'Computer wins!';
+    if (game.mode === "pvc" && game.winner === PLAYERS.O) {
+      return "Computer wins!";
     }
     return `Player ${game.winner} wins!`;
   }
@@ -21,19 +28,33 @@ function getStatusText(game, isAiThinking) {
   }
 
   if (isAiThinking) {
-    return 'Computer is thinking...';
+    return "Computer is thinking...";
   }
 
   return `Player ${game.currentPlayer}'s turn`;
 }
 
 export function render(appState) {
-  const isMenu = appState.view === 'menu';
+  const isMenu = appState.view === "menu";
   menuView.hidden = !isMenu;
   gameView.hidden = isMenu;
 
   if (isMenu) {
     celebratedThisGame = false;
+
+    modeButtons.forEach((btn) => {
+      const isSelected = btn.dataset.mode === appState.selectedMode;
+      btn.classList.toggle("btn--active", isSelected);
+      btn.setAttribute("aria-pressed", String(isSelected));
+    });
+
+    difficultyButtons.forEach((btn) => {
+      const isSelected = btn.dataset.difficulty === appState.selectedDifficulty;
+      btn.classList.toggle("btn--active", isSelected);
+      btn.setAttribute("aria-pressed", String(isSelected));
+    });
+
+    difficultySection.hidden = appState.selectedMode !== "pvc";
     return;
   }
 
@@ -41,7 +62,7 @@ export function render(appState) {
   statusEl.textContent = getStatusText(game, isAiThinking);
 
   const humanWon =
-    game.winner && !(game.mode === 'pvc' && game.winner === PLAYERS.O);
+    game.winner && !(game.mode === "pvc" && game.winner === PLAYERS.O);
 
   if (humanWon && !celebratedThisGame) {
     celebratedThisGame = true;
@@ -54,7 +75,7 @@ export function render(appState) {
 
   cells.forEach((cell, index) => {
     const mark = game.board[index];
-    const nextText = mark || '';
+    const nextText = mark || "";
 
     if (cell.textContent !== nextText) {
       cell.textContent = nextText;
@@ -66,7 +87,7 @@ export function render(appState) {
       delete cell.dataset.mark;
     }
 
-    cell.classList.toggle('cell--win', winSet.has(index));
+    cell.classList.toggle("cell--win", winSet.has(index));
     cell.disabled = Boolean(mark) || game.isGameOver || isAiThinking;
   });
 }

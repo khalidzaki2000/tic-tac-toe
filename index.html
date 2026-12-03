@@ -3,202 +3,202 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Tic-Tac-Toe game with Human vs. Human and Human vs. Computer (Minimax) modes."
-    />
     <title>Tic-Tac-Toe</title>
     <link rel="stylesheet" href="./css/styles.css" />
-    <script type="module" src="./js/main.js"></script>
   </head>
   <body>
-   <div class="snow-container" aria-hidden="true">
-    <span class="snowflake">❄</span>
-    <span class="snowflake">❄</span>
-    <span class="snowflake">❄</span>
-    <span class="snowflake">❄</span>
-    <span class="snowflake">❄</span>
-    <span class="snowflake">❄</span>
-    <span class="snowflake">❄</span>
-    <span class="snowflake">❄</span>
-  </div>
-
-<div class="snowman" aria-hidden="true">
-    <div class="snowman-hat"></div>
-    <div class="snowman-head">
-      <span class="snowman-eye snowman-eye--left"></span>
-      <span class="snowman-eye snowman-eye--right"></span>
-      <span class="snowman-nose"></span>
+    <div class="snow-container" aria-hidden="true">
+      <span class="snowflake">❄</span>
+      <span class="snowflake">❄</span>
+      <span class="snowflake">❄</span>
+      <span class="snowflake">❄</span>
+      <span class="snowflake">❄</span>
+      <span class="snowflake">❄</span>
+      <span class="snowflake">❄</span>
+      <span class="snowflake">❄</span>
     </div>
-    <div class="snowman-scarf"></div>
-    <div class="snowman-body"></div>
-  </div>
 
-  <svg
-  class="wind-svg"
-  viewBox="0 0 1200 160"
-  preserveAspectRatio="none"
-  fill="none"
-  aria-hidden="true"
->
-  <path
-    class="wind-line wind-line--1"
-    d="M -20 110 C 200 60, 420 130, 680 90 C 880 60, 1020 95, 1140 70 C 1185 60, 1205 35, 1180 25 C 1160 18, 1148 38, 1165 48"
-  />
-  <path
-    class="wind-line wind-line--2"
-    d="M -20 130 C 240 90, 480 145, 740 105 C 940 75, 1060 115, 1170 95 C 1205 88, 1220 110, 1195 122"
-  />
-  <path
-    class="wind-line wind-line--3"
-    d="M -20 90 C 180 125, 450 65, 720 115 C 920 150, 1080 85, 1220 105"
-  />
-</svg>
+    <div id="snow-trail" class="snow-trail" aria-hidden="true"></div>
 
-  <canvas id="fireworks-canvas" aria-hidden="true"></canvas>
+    <div id="snowman" class="snowman" aria-hidden="true">
+      <div class="snowman-hat"></div>
+      <div class="snowman-head">
+        <div class="snowman-face">
+          <span class="snowman-eye snowman-eye--left"></span>
+          <span class="snowman-eye snowman-eye--right"></span>
+          <span class="snowman-nose"></span>
+        </div>
+      </div>
+      <div class="snowman-scarf"></div>
+      <div class="snowman-body">
+        <span class="snowman-arm snowman-arm--left"></span>
+        <span class="snowman-arm snowman-arm--right"></span>
+      </div>
+    </div>
 
-  <header class="app-header">
-    <h1>🎄 Tic-Tac-Toe 🎄</h1>
-  </header>
+    <svg
+      class="wind-svg"
+      viewBox="0 0 1200 160"
+      preserveAspectRatio="none"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        class="wind-line wind-line--1"
+        d="M -20 110 C 200 60, 420 130, 680 90 C 880 60, 1020 95, 1140 70 C 1185 60, 1205 35, 1180 25 C 1160 18, 1148 38, 1165 48"
+      />
+      <path
+        class="wind-line wind-line--2"
+        d="M -20 130 C 240 90, 480 145, 740 105 C 940 75, 1060 115, 1170 95 C 1205 88, 1220 110, 1195 122"
+      />
+      <path
+        class="wind-line wind-line--3"
+        d="M -20 90 C 180 125, 450 65, 720 115 C 920 150, 1080 85, 1220 105"
+      />
+    </svg>
 
-    <main class="app-main" id="app">
-      <section
-        id="menu-view"
-        class="view menu-view"
-        aria-labelledby="menu-heading"
-      >
-        <h2 id="menu-heading">Choose Opponent</h2>
+    <canvas id="fireworks-canvas" aria-hidden="true"></canvas>
 
-        <div class="menu-actions" role="group" aria-label="Game modes">
-          <button
-            type="button"
-            class="btn btn--primary"
-            data-action="start"
-            data-mode="pvp"
-          >
-            Human vs. Human
-          </button>
+    <header class="app-header">
+      <h1>🎄 Tic-Tac-Toe 🎄</h1>
+    </header>
 
-          <p class="menu-label">Human vs. Computer</p>
-          <div
-            class="difficulty-actions"
-            role="group"
-            aria-label="Computer difficulty"
-          >
+    <main id="app" class="app-main">
+      <section id="menu-view" class="view menu-view" aria-label="Game Setup">
+        <h2>Game Setup</h2>
+
+        <div class="menu-actions">
+          <p class="menu-label">Choose Opponent</p>
+          <div class="option-group" role="group" aria-label="Game mode">
             <button
               type="button"
-              class="btn btn--secondary"
-              data-action="start"
+              class="btn btn--option btn--active"
+              data-action="select-mode"
               data-mode="pvc"
-              data-difficulty="easy"
+              aria-pressed="true"
             >
-              Easy
+              vs. Computer
             </button>
             <button
               type="button"
-              class="btn btn--secondary"
-              data-action="start"
-              data-mode="pvc"
-              data-difficulty="medium"
+              class="btn btn--option"
+              data-action="select-mode"
+              data-mode="pvp"
+              aria-pressed="false"
             >
-              Medium
-            </button>
-            <button
-              type="button"
-              class="btn btn--secondary"
-              data-action="start"
-              data-mode="pvc"
-              data-difficulty="hard"
-            >
-              Hard
+              vs. Human
             </button>
           </div>
+
+          <div id="difficulty-section" class="difficulty-section">
+            <p class="menu-label">Difficulty</p>
+            <div
+              class="option-group"
+              role="group"
+              aria-label="Computer difficulty"
+            >
+              <button
+                type="button"
+                class="btn btn--option"
+                data-action="select-difficulty"
+                data-difficulty="easy"
+                aria-pressed="false"
+              >
+                Easy
+              </button>
+              <button
+                type="button"
+                class="btn btn--option"
+                data-action="select-difficulty"
+                data-difficulty="medium"
+                aria-pressed="false"
+              >
+                Medium
+              </button>
+              <button
+                type="button"
+                class="btn btn--option btn--active"
+                data-action="select-difficulty"
+                data-difficulty="hard"
+                aria-pressed="true"
+              >
+                Hard
+              </button>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            class="btn btn--primary btn--start"
+            data-action="start"
+          >
+            Start Game
+          </button>
         </div>
       </section>
 
       <section
         id="game-view"
         class="view game-view"
-        aria-labelledby="game-status"
+        aria-label="Game Board"
         hidden
       >
-        <p
-          id="game-status"
-          class="game-status"
-          role="status"
-          aria-live="polite"
-        >
-          Player X's turn
-        </p>
+        <p id="game-status" class="game-status" aria-live="polite"></p>
 
-        <div
-          class="board"
-          role="grid"
-          aria-label="Tic-Tac-Toe board"
-          data-board
-        >
+        <div class="board" role="grid" aria-label="Tic-Tac-Toe Board">
           <button
             type="button"
             class="cell"
-            role="gridcell"
             data-index="0"
-            aria-label="Row 1, Column 1"
+            aria-label="Cell 1"
           ></button>
           <button
             type="button"
             class="cell"
-            role="gridcell"
             data-index="1"
-            aria-label="Row 1, Column 2"
+            aria-label="Cell 2"
           ></button>
           <button
             type="button"
             class="cell"
-            role="gridcell"
             data-index="2"
-            aria-label="Row 1, Column 3"
+            aria-label="Cell 3"
           ></button>
           <button
             type="button"
             class="cell"
-            role="gridcell"
             data-index="3"
-            aria-label="Row 2, Column 1"
+            aria-label="Cell 4"
           ></button>
           <button
             type="button"
             class="cell"
-            role="gridcell"
             data-index="4"
-            aria-label="Row 2, Column 2"
+            aria-label="Cell 5"
           ></button>
           <button
             type="button"
             class="cell"
-            role="gridcell"
             data-index="5"
-            aria-label="Row 2, Column 3"
+            aria-label="Cell 6"
           ></button>
           <button
             type="button"
             class="cell"
-            role="gridcell"
             data-index="6"
-            aria-label="Row 3, Column 1"
+            aria-label="Cell 7"
           ></button>
           <button
             type="button"
             class="cell"
-            role="gridcell"
             data-index="7"
-            aria-label="Row 3, Column 2"
+            aria-label="Cell 8"
           ></button>
           <button
             type="button"
             class="cell"
-            role="gridcell"
             data-index="8"
-            aria-label="Row 3, Column 3"
+            aria-label="Cell 9"
           ></button>
         </div>
 
@@ -208,19 +208,21 @@
             class="btn btn--secondary"
             data-action="restart"
           >
-            Restart Game
+            Restart
           </button>
           <button type="button" class="btn btn--ghost" data-action="menu">
             Change Opponent
           </button>
         </div>
       </section>
+
+      <noscript>
+        <p class="noscript-warning">
+          Please enable JavaScript to play Tic-Tac-Toe.
+        </p>
+      </noscript>
     </main>
 
-    <noscript>
-      <p class="noscript-warning">
-        JavaScript is required to play Tic-Tac-Toe.
-      </p>
-    </noscript>
+    <script type="module" src="./js/main.js"></script>
   </body>
 </html>

@@ -6,6 +6,7 @@ import {
   pushHistoryState,
   replaceHistoryState,
 } from "./history.js";
+import { initSnowman } from "./snowman.js";
 
 const AI_DELAY_MS = 300;
 const appRoot = document.getElementById("app");
@@ -13,10 +14,12 @@ const appRoot = document.getElementById("app");
 let appState = createMenuState();
 let aiTimerId = null;
 
-function createMenuState() {
+function createMenuState(mode = "pvc", difficulty = "hard") {
   return {
     view: "menu",
-    game: createGameState("pvp", "hard"),
+    selectedMode: mode,
+    selectedDifficulty: difficulty,
+    game: createGameState(mode, difficulty),
     isAiThinking: false,
   };
 }
@@ -24,6 +27,8 @@ function createMenuState() {
 function cloneState(state) {
   return {
     view: state.view,
+    selectedMode: state.selectedMode,
+    selectedDifficulty: state.selectedDifficulty,
     isAiThinking: false,
     game: {
       ...state.game,
@@ -50,11 +55,23 @@ function updateAndRender(nextState, { pushHistory = true } = {}) {
   }
 }
 
-function startGame(mode, difficulty = "hard") {
+function selectMode(mode) {
+  appState = { ...appState, selectedMode: mode };
+  render(appState);
+}
+
+function selectDifficulty(difficulty) {
+  appState = { ...appState, selectedDifficulty: difficulty };
+  render(appState);
+}
+
+function startGame() {
   cancelPendingAiMove();
   updateAndRender({
     view: "game",
-    game: createGameState(mode, difficulty),
+    selectedMode: appState.selectedMode,
+    selectedDifficulty: appState.selectedDifficulty,
+    game: createGameState(appState.selectedMode, appState.selectedDifficulty),
     isAiThinking: false,
   });
 }
@@ -63,6 +80,8 @@ function restartGame() {
   cancelPendingAiMove();
   updateAndRender({
     view: "game",
+    selectedMode: appState.game.mode,
+    selectedDifficulty: appState.game.difficulty,
     game: createGameState(appState.game.mode, appState.game.difficulty),
     isAiThinking: false,
   });
@@ -70,7 +89,9 @@ function restartGame() {
 
 function goToMenu() {
   cancelPendingAiMove();
-  updateAndRender(createMenuState());
+  updateAndRender(
+    createMenuState(appState.selectedMode, appState.selectedDifficulty),
+  );
 }
 
 function scheduleAiMove() {
@@ -89,6 +110,8 @@ function scheduleAiMove() {
 
     updateAndRender({
       view: "game",
+      selectedMode: appState.selectedMode,
+      selectedDifficulty: appState.selectedDifficulty,
       game: nextGame,
       isAiThinking: false,
     });
@@ -106,7 +129,13 @@ function handleCellClick(index) {
     nextGame.currentPlayer === PLAYERS.O;
 
   updateAndRender(
-    { view: "game", game: nextGame, isAiThinking: isAiTurn },
+    {
+      view: "game",
+      selectedMode: appState.selectedMode,
+      selectedDifficulty: appState.selectedDifficulty,
+      game: nextGame,
+      isAiThinking: isAiTurn,
+    },
     { pushHistory: !isAiTurn },
   );
 
@@ -119,7 +148,10 @@ function handleAppClick(event) {
   const actionBtn = event.target.closest("[data-action]");
   if (actionBtn) {
     const { action, mode, difficulty } = actionBtn.dataset;
-    if (action === "start" && mode) startGame(mode, difficulty);
+    if (action === "select-mode" && mode) selectMode(mode);
+    if (action === "select-difficulty" && difficulty)
+      selectDifficulty(difficulty);
+    if (action === "start") startGame();
     if (action === "restart") restartGame();
     if (action === "menu") goToMenu();
     return;
@@ -142,6 +174,7 @@ function init() {
   initHistory(handlePopState);
   replaceHistoryState(cloneState(appState));
   render(appState);
+  initSnowman();
 }
 
 init();

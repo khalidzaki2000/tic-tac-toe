@@ -1,4 +1,3 @@
-
 * {
   box-sizing: border-box;
   margin: 0;
@@ -10,8 +9,13 @@
 }
 
 body {
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  background-color: #0f2a1d; 
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  background-color: #0f2a1d;
   color: #1e293b;
   min-height: 100vh;
   display: flex;
@@ -22,7 +26,6 @@ body {
   gap: 20px;
   overflow-x: hidden;
 }
-
 
 .app-header,
 .app-main {
@@ -43,8 +46,8 @@ body {
 }
 
 .view {
-  background-color: #fffdf7; 
-  border: 3px solid #d4af37; 
+  background-color: #fffdf7;
+  border: 3px solid #d4af37;
   border-radius: 14px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
   padding: 24px;
@@ -54,7 +57,6 @@ body {
   gap: 20px;
 }
 
-/* 3. Menu & Buttons */
 .menu-view h2 {
   font-size: 18px;
   color: #165b33;
@@ -77,14 +79,22 @@ body {
   gap: 12px;
 }
 
-.difficulty-actions {
+.option-group {
   display: flex;
   gap: 8px;
+  width: 100%;
 }
 
-.difficulty-actions .btn {
+.option-group .btn {
   flex: 1;
   padding: 10px 8px;
+}
+
+.difficulty-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
 }
 
 .btn {
@@ -94,7 +104,10 @@ body {
   border-radius: 8px;
   border: 1px solid transparent;
   cursor: pointer;
-  transition: background-color 0.15s ease, transform 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    transform 0.15s ease,
+    border-color 0.15s ease;
 }
 
 .btn:active {
@@ -102,7 +115,7 @@ body {
 }
 
 .btn--primary {
-  background-color: #c41e3a; 
+  background-color: #c41e3a;
   color: #ffffff;
 }
 
@@ -129,7 +142,31 @@ body {
   background-color: #ecfdf5;
 }
 
-/* 4. Game Status & Board */
+.btn--option {
+  background-color: #f1f5f9;
+  color: #64748b;
+  border: 2px solid #cbd5e1;
+}
+
+.btn--option:hover {
+  background-color: #e2e8f0;
+  color: #0f2a1d;
+}
+
+.btn--option.btn--active {
+  background-color: #165b33;
+  color: #ffffff;
+  border-color: #d4af37;
+}
+
+.btn--option.btn--active:hover {
+  background-color: #124a29;
+}
+
+.btn--start {
+  margin-top: 8px;
+}
+
 .game-status {
   font-size: 18px;
   font-weight: 700;
@@ -158,7 +195,9 @@ body {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
 }
 
 .cell:hover:not(:disabled) {
@@ -171,17 +210,17 @@ body {
 }
 
 .cell[data-mark="X"] {
-  color: #c41e3a; 
+  color: #c41e3a;
   animation: pop-in 0.18s ease-out;
 }
 
 .cell[data-mark="O"] {
-  color: #165b33; 
+  color: #165b33;
   animation: pop-in 0.18s ease-out;
 }
 
 .cell--win {
-  background-color: #fef3c7; 
+  background-color: #fef3c7;
   border-color: #d4af37;
 }
 
@@ -211,14 +250,49 @@ body {
   animation: snow-fall 8s linear infinite;
 }
 
-.snowflake:nth-child(1) { left: 10%; animation-duration: 7s; animation-delay: 0s; }
-.snowflake:nth-child(2) { left: 22%; animation-duration: 9s; animation-delay: 2s; font-size: 14px; }
-.snowflake:nth-child(3) { left: 35%; animation-duration: 6s; animation-delay: 1s; }
-.snowflake:nth-child(4) { left: 50%; animation-duration: 10s; animation-delay: 3s; font-size: 22px; }
-.snowflake:nth-child(5) { left: 65%; animation-duration: 7.5s; animation-delay: 0.5s; }
-.snowflake:nth-child(6) { left: 78%; animation-duration: 8.5s; animation-delay: 2.5s; font-size: 15px; }
-.snowflake:nth-child(7) { left: 88%; animation-duration: 6.5s; animation-delay: 1.5s; }
-.snowflake:nth-child(8) { left: 95%; animation-duration: 9.5s; animation-delay: 4s; }
+.snowflake:nth-child(1) {
+  left: 10%;
+  animation-duration: 7s;
+  animation-delay: 0s;
+}
+.snowflake:nth-child(2) {
+  left: 22%;
+  animation-duration: 9s;
+  animation-delay: 2s;
+  font-size: 14px;
+}
+.snowflake:nth-child(3) {
+  left: 35%;
+  animation-duration: 6s;
+  animation-delay: 1s;
+}
+.snowflake:nth-child(4) {
+  left: 50%;
+  animation-duration: 10s;
+  animation-delay: 3s;
+  font-size: 22px;
+}
+.snowflake:nth-child(5) {
+  left: 65%;
+  animation-duration: 7.5s;
+  animation-delay: 0.5s;
+}
+.snowflake:nth-child(6) {
+  left: 78%;
+  animation-duration: 8.5s;
+  animation-delay: 2.5s;
+  font-size: 15px;
+}
+.snowflake:nth-child(7) {
+  left: 88%;
+  animation-duration: 6.5s;
+  animation-delay: 1.5s;
+}
+.snowflake:nth-child(8) {
+  left: 95%;
+  animation-duration: 9.5s;
+  animation-delay: 4s;
+}
 
 @keyframes snow-fall {
   0% {
@@ -229,15 +303,69 @@ body {
   }
 }
 
+.snow-trail {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 30px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.snow-puff {
+  position: absolute;
+  bottom: 6px;
+  width: 22px;
+  height: 10px;
+  background-color: rgba(255, 255, 255, 0.85);
+  border-radius: 50%;
+  animation: puff-fade 6s ease-out forwards;
+}
+
+@keyframes puff-fade {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  15% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  80% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+
 .snowman {
   position: fixed;
-  bottom: 16px;
-  right: 24px;
+  bottom: 12px;
+  left: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   pointer-events: none;
   z-index: 1;
+}
+
+.snowman--walking .snowman-hat,
+.snowman--walking .snowman-head,
+.snowman--walking .snowman-scarf,
+.snowman--walking .snowman-body {
+  animation: waddle 0.45s ease-in-out infinite alternate;
+}
+
+@keyframes waddle {
+  0% {
+    transform: rotate(-3deg);
+  }
+  100% {
+    transform: rotate(3deg);
+  }
 }
 
 .snowman-hat {
@@ -255,6 +383,26 @@ body {
   background-color: #ffffff;
   border-radius: 50%;
   box-shadow: inset -4px -4px 0 #e2e8f0;
+  transition: transform 0.3s ease;
+}
+
+.snowman-face {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.25s ease;
+}
+
+.snowman--look-left .snowman-face {
+  transform: translateX(-6px);
+}
+
+.snowman--look-right .snowman-face {
+  transform: translateX(6px);
+}
+
+.snowman--look-up .snowman-face {
+  transform: translateY(-5px);
 }
 
 .snowman-eye {
@@ -277,12 +425,17 @@ body {
 .snowman-nose {
   position: absolute;
   top: 17px;
-  left: 16px;
+  left: 9px;
   width: 0;
   height: 0;
   border-top: 3px solid transparent;
   border-bottom: 3px solid transparent;
-  border-left: 11px solid #f97316; 
+  border-right: 11px solid #f97316;
+  transition: transform 0.45s ease-in;
+}
+
+.snowman--look-right .snowman-nose {
+  transform: translateX(8px) scaleX(-1);
 }
 
 .snowman-scarf {
@@ -295,15 +448,87 @@ body {
 }
 
 .snowman-body {
+  position: relative;
   width: 56px;
   height: 56px;
   background-color: #ffffff;
   border-radius: 50%;
   margin-top: -6px;
   box-shadow: inset -6px -6px 0 #e2e8f0;
+  transition: transform 0.3s ease;
 }
 
-/* Full-width wind layer */
+.snowman-arm {
+  position: absolute;
+  top: 18px;
+  width: 32px;
+  height: 4px;
+  background-color: #78350f;
+  border-radius: 2px;
+  transition: transform 0.45s ease-in;
+}
+
+.snowman-arm::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  width: 10px;
+  height: 3px;
+  background-color: #78350f;
+  border-radius: 2px;
+}
+
+.snowman-arm--left {
+  left: -26px;
+  transform: rotate(22deg);
+}
+
+.snowman-arm--left::after {
+  left: 5px;
+  transform: rotate(35deg);
+}
+
+.snowman-arm--right {
+  right: -26px;
+  transform: rotate(-22deg);
+}
+
+.snowman-arm--right::after {
+  right: 5px;
+  transform: rotate(-35deg);
+}
+
+.snowman--bend .snowman-head {
+  transform: translateY(8px) rotate(-14deg);
+}
+
+.snowman--bend .snowman-body {
+  transform: translateY(4px) rotate(-8deg);
+}
+
+.snowman--nose-fallen .snowman-nose {
+  transform: translate(-10px, 64px) rotate(-75deg);
+}
+
+.snowman--arm-fallen .snowman-arm--left {
+  transform: translate(-6px, 36px) rotate(-8deg);
+}
+
+.snowman--bend .snowman-arm--right {
+  transform: translate(-36px, 24px) rotate(135deg);
+  z-index: 3;
+}
+
+.snowman--fix-nose .snowman-arm--right {
+  transform: translate(-30px, -16px) rotate(165deg);
+  z-index: 3;
+}
+
+.snowman--fix-arm .snowman-arm--right {
+  transform: translate(-40px, 0px) rotate(175deg);
+  z-index: 3;
+}
+
 .wind-svg {
   position: fixed;
   bottom: 0;
@@ -311,14 +536,13 @@ body {
   width: 100vw;
   height: 150px;
   pointer-events: none;
-  z-index: 2; /* Above snowman (1), below game board (3) */
+  z-index: 2;
 }
 
 .wind-line {
   stroke: rgba(255, 255, 255, 0.55);
   stroke-width: 2.5;
   stroke-linecap: round;
-  /* 320px visible gust + 1600px empty gap = natural pause between gusts */
   stroke-dasharray: 320 1600;
   stroke-dashoffset: 320;
   animation: wind-flow 5s ease-in-out infinite;
@@ -340,7 +564,6 @@ body {
   animation-delay: 0.7s;
 }
 
-/* Streams the ribbon smoothly from left edge to right edge, then fades out */
 @keyframes wind-flow {
   0% {
     stroke-dashoffset: 320;
@@ -361,6 +584,7 @@ body {
     opacity: 0;
   }
 }
+
 #fireworks-canvas {
   position: fixed;
   top: 0;
@@ -392,10 +616,12 @@ body {
   }
 }
 
-@media (max-width: 540px) {
-  .snowman {
-    transform: scale(0.7);
-    right: 8px;
-    bottom: 8px;
+@media (max-width: 360px) {
+  .app-header h1 {
+    font-size: 26px;
+  }
+
+  .cell {
+    font-size: 34px;
   }
 }
