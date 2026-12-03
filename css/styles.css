@@ -1,0 +1,401 @@
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: #0f2a1d; 
+  color: #1e293b;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  gap: 20px;
+  overflow-x: hidden;
+}
+
+
+.app-header,
+.app-main {
+  position: relative;
+  z-index: 3;
+}
+
+.app-header h1 {
+  font-size: 32px;
+  font-weight: 800;
+  color: #ffffff;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.app-main {
+  width: 100%;
+  max-width: 380px;
+}
+
+.view {
+  background-color: #fffdf7; 
+  border: 3px solid #d4af37; 
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+/* 3. Menu & Buttons */
+.menu-view h2 {
+  font-size: 18px;
+  color: #165b33;
+  font-weight: 700;
+}
+
+.menu-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #64748b;
+  text-align: center;
+  margin-top: 4px;
+}
+
+.menu-actions,
+.game-controls {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 12px;
+}
+
+.difficulty-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.difficulty-actions .btn {
+  flex: 1;
+  padding: 10px 8px;
+}
+
+.btn {
+  font: inherit;
+  font-weight: 600;
+  padding: 12px 20px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn--primary {
+  background-color: #c41e3a; 
+  color: #ffffff;
+}
+
+.btn--primary:hover {
+  background-color: #a01830;
+}
+
+.btn--secondary {
+  background-color: #f1f5f9;
+  color: #0f2a1d;
+  border-color: #cbd5e1;
+}
+
+.btn--secondary:hover {
+  background-color: #e2e8f0;
+}
+
+.btn--ghost {
+  background-color: transparent;
+  color: #165b33;
+}
+
+.btn--ghost:hover {
+  background-color: #ecfdf5;
+}
+
+/* 4. Game Status & Board */
+.game-status {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0f2a1d;
+  min-height: 28px;
+  text-align: center;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 10px;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+}
+
+.cell {
+  background-color: #ffffff;
+  border: 2px solid #cbd5e1;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 44px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.cell:hover:not(:disabled) {
+  background-color: #fef2f2;
+  border-color: #c41e3a;
+}
+
+.cell:disabled {
+  cursor: default;
+}
+
+.cell[data-mark="X"] {
+  color: #c41e3a; 
+  animation: pop-in 0.18s ease-out;
+}
+
+.cell[data-mark="O"] {
+  color: #165b33; 
+  animation: pop-in 0.18s ease-out;
+}
+
+.cell--win {
+  background-color: #fef3c7; 
+  border-color: #d4af37;
+}
+
+.noscript-warning {
+  color: #fecaca;
+  font-weight: 600;
+  text-align: center;
+}
+
+.snow-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.snowflake {
+  position: absolute;
+  top: -30px;
+  color: #ffffff;
+  font-size: 18px;
+  opacity: 0.8;
+  animation: snow-fall 8s linear infinite;
+}
+
+.snowflake:nth-child(1) { left: 10%; animation-duration: 7s; animation-delay: 0s; }
+.snowflake:nth-child(2) { left: 22%; animation-duration: 9s; animation-delay: 2s; font-size: 14px; }
+.snowflake:nth-child(3) { left: 35%; animation-duration: 6s; animation-delay: 1s; }
+.snowflake:nth-child(4) { left: 50%; animation-duration: 10s; animation-delay: 3s; font-size: 22px; }
+.snowflake:nth-child(5) { left: 65%; animation-duration: 7.5s; animation-delay: 0.5s; }
+.snowflake:nth-child(6) { left: 78%; animation-duration: 8.5s; animation-delay: 2.5s; font-size: 15px; }
+.snowflake:nth-child(7) { left: 88%; animation-duration: 6.5s; animation-delay: 1.5s; }
+.snowflake:nth-child(8) { left: 95%; animation-duration: 9.5s; animation-delay: 4s; }
+
+@keyframes snow-fall {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(105vh);
+  }
+}
+
+.snowman {
+  position: fixed;
+  bottom: 16px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.snowman-hat {
+  width: 30px;
+  height: 18px;
+  background-color: #1e293b;
+  border-bottom: 4px solid #c41e3a;
+  border-radius: 4px 4px 0 0;
+}
+
+.snowman-head {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  background-color: #ffffff;
+  border-radius: 50%;
+  box-shadow: inset -4px -4px 0 #e2e8f0;
+}
+
+.snowman-eye {
+  position: absolute;
+  top: 11px;
+  width: 5px;
+  height: 5px;
+  background-color: #0f172a;
+  border-radius: 50%;
+}
+
+.snowman-eye--left {
+  left: 9px;
+}
+
+.snowman-eye--right {
+  right: 9px;
+}
+
+.snowman-nose {
+  position: absolute;
+  top: 17px;
+  left: 16px;
+  width: 0;
+  height: 0;
+  border-top: 3px solid transparent;
+  border-bottom: 3px solid transparent;
+  border-left: 11px solid #f97316; 
+}
+
+.snowman-scarf {
+  width: 34px;
+  height: 8px;
+  background-color: #c41e3a;
+  border-radius: 4px;
+  margin-top: -4px;
+  z-index: 2;
+}
+
+.snowman-body {
+  width: 56px;
+  height: 56px;
+  background-color: #ffffff;
+  border-radius: 50%;
+  margin-top: -6px;
+  box-shadow: inset -6px -6px 0 #e2e8f0;
+}
+
+/* Full-width wind layer */
+.wind-svg {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100vw;
+  height: 150px;
+  pointer-events: none;
+  z-index: 2; /* Above snowman (1), below game board (3) */
+}
+
+.wind-line {
+  stroke: rgba(255, 255, 255, 0.55);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  /* 320px visible gust + 1600px empty gap = natural pause between gusts */
+  stroke-dasharray: 320 1600;
+  stroke-dashoffset: 320;
+  animation: wind-flow 5s ease-in-out infinite;
+}
+
+.wind-line--2 {
+  stroke-width: 1.8;
+  stroke: rgba(255, 255, 255, 0.4);
+  stroke-dasharray: 240 1600;
+  stroke-dashoffset: 240;
+  animation-delay: 0.35s;
+}
+
+.wind-line--3 {
+  stroke-width: 1.5;
+  stroke: rgba(255, 255, 255, 0.3);
+  stroke-dasharray: 180 1600;
+  stroke-dashoffset: 180;
+  animation-delay: 0.7s;
+}
+
+/* Streams the ribbon smoothly from left edge to right edge, then fades out */
+@keyframes wind-flow {
+  0% {
+    stroke-dashoffset: 320;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.9;
+  }
+  85% {
+    stroke-dashoffset: -1450;
+    opacity: 0;
+  }
+  100% {
+    stroke-dashoffset: -1450;
+    opacity: 0;
+  }
+}
+#fireworks-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+}
+
+@keyframes pop-in {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.4;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@media (min-width: 480px) {
+  .game-controls {
+    flex-direction: row;
+  }
+
+  .game-controls .btn {
+    flex: 1;
+  }
+}
+
+@media (max-width: 540px) {
+  .snowman {
+    transform: scale(0.7);
+    right: 8px;
+    bottom: 8px;
+  }
+}
