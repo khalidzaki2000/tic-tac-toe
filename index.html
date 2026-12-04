@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Tic-Tac-Toe</title>
+    <title data-i18n="app.title">Tic-Tac-Toe</title>
     <link rel="stylesheet" href="./css/styles.css" />
   </head>
   <body>
@@ -60,16 +60,53 @@
     <canvas id="fireworks-canvas" aria-hidden="true"></canvas>
 
     <header class="app-header">
-      <h1>🎄 Tic-Tac-Toe 🎄</h1>
+      <h1>🎄 <span data-i18n="app.title">Tic-Tac-Toe</span> 🎄</h1>
+      <div
+        class="option-group language-switcher"
+        role="group"
+        aria-label="Choose language"
+        data-i18n-aria="language.switcher.aria"
+      >
+        <button
+          type="button"
+          class="btn btn--option btn--active"
+          data-action="select-language"
+          data-language="en"
+          data-i18n-aria="language.selectEnglish.aria"
+          aria-pressed="true"
+        >
+          EN
+        </button>
+        <button
+          type="button"
+          class="btn btn--option"
+          data-action="select-language"
+          data-language="de"
+          data-i18n-aria="language.selectGerman.aria"
+          aria-pressed="false"
+        >
+          DE
+        </button>
+      </div>
     </header>
 
     <main id="app" class="app-main">
-      <section id="menu-view" class="view menu-view" aria-label="Game Setup">
-        <h2>Game Setup</h2>
+      <section
+        id="menu-view"
+        class="view menu-view"
+        aria-label="Game Setup"
+        data-i18n-aria="menu.aria"
+      >
+        <h2 data-i18n="menu.heading">Game Setup</h2>
 
         <div class="menu-actions">
-          <p class="menu-label">Choose Opponent</p>
-          <div class="option-group" role="group" aria-label="Game mode">
+          <p class="menu-label" data-i18n="menu.opponent">Choose Opponent</p>
+          <div
+            class="option-group"
+            role="group"
+            aria-label="Game mode"
+            data-i18n-aria="menu.mode.aria"
+          >
             <button
               type="button"
               class="btn btn--option btn--active"
@@ -77,7 +114,7 @@
               data-mode="pvc"
               aria-pressed="true"
             >
-              vs. Computer
+              <span data-i18n="menu.mode.computer">vs. Computer</span>
             </button>
             <button
               type="button"
@@ -86,16 +123,17 @@
               data-mode="pvp"
               aria-pressed="false"
             >
-              vs. Human
+              <span data-i18n="menu.mode.human">vs. Human</span>
             </button>
           </div>
 
           <div id="difficulty-section" class="difficulty-section">
-            <p class="menu-label">Difficulty</p>
+            <p class="menu-label" data-i18n="menu.difficulty">Difficulty</p>
             <div
               class="option-group"
               role="group"
               aria-label="Computer difficulty"
+              data-i18n-aria="menu.difficulty.aria"
             >
               <button
                 type="button"
@@ -104,7 +142,7 @@
                 data-difficulty="easy"
                 aria-pressed="false"
               >
-                Easy
+                <span data-i18n="difficulty.easy">Easy</span>
               </button>
               <button
                 type="button"
@@ -113,7 +151,7 @@
                 data-difficulty="medium"
                 aria-pressed="false"
               >
-                Medium
+                <span data-i18n="difficulty.medium">Medium</span>
               </button>
               <button
                 type="button"
@@ -122,7 +160,7 @@
                 data-difficulty="hard"
                 aria-pressed="true"
               >
-                Hard
+                <span data-i18n="difficulty.hard">Hard</span>
               </button>
             </div>
           </div>
@@ -131,6 +169,7 @@
             type="button"
             class="btn btn--primary btn--start"
             data-action="start"
+            data-i18n="game.start"
           >
             Start Game
           </button>
@@ -141,64 +180,88 @@
         id="game-view"
         class="view game-view"
         aria-label="Game Board"
+        data-i18n-aria="game.aria"
         hidden
       >
         <p id="game-status" class="game-status" aria-live="polite"></p>
 
-        <div class="board" role="grid" aria-label="Tic-Tac-Toe Board">
+        <div
+          class="board"
+          role="grid"
+          aria-label="Tic-Tac-Toe Board"
+          data-i18n-aria="game.board.aria"
+        >
           <button
             type="button"
             class="cell"
             data-index="0"
             aria-label="Cell 1"
+            data-i18n-aria="game.cell"
+            data-i18n-cell-number="1"
           ></button>
           <button
             type="button"
             class="cell"
             data-index="1"
             aria-label="Cell 2"
+            data-i18n-aria="game.cell"
+            data-i18n-cell-number="2"
           ></button>
           <button
             type="button"
             class="cell"
             data-index="2"
             aria-label="Cell 3"
+            data-i18n-aria="game.cell"
+            data-i18n-cell-number="3"
           ></button>
           <button
             type="button"
             class="cell"
             data-index="3"
             aria-label="Cell 4"
+            data-i18n-aria="game.cell"
+            data-i18n-cell-number="4"
           ></button>
           <button
             type="button"
             class="cell"
             data-index="4"
             aria-label="Cell 5"
+            data-i18n-aria="game.cell"
+            data-i18n-cell-number="5"
           ></button>
           <button
             type="button"
             class="cell"
             data-index="5"
             aria-label="Cell 6"
+            data-i18n-aria="game.cell"
+            data-i18n-cell-number="6"
           ></button>
           <button
             type="button"
             class="cell"
             data-index="6"
             aria-label="Cell 7"
+            data-i18n-aria="game.cell"
+            data-i18n-cell-number="7"
           ></button>
           <button
             type="button"
             class="cell"
             data-index="7"
             aria-label="Cell 8"
+            data-i18n-aria="game.cell"
+            data-i18n-cell-number="8"
           ></button>
           <button
             type="button"
             class="cell"
             data-index="8"
             aria-label="Cell 9"
+            data-i18n-aria="game.cell"
+            data-i18n-cell-number="9"
           ></button>
         </div>
 
@@ -207,17 +270,23 @@
             type="button"
             class="btn btn--secondary"
             data-action="restart"
+            data-i18n="game.restart"
           >
             Restart
           </button>
-          <button type="button" class="btn btn--ghost" data-action="menu">
+          <button
+            type="button"
+            class="btn btn--ghost"
+            data-action="menu"
+            data-i18n="game.changeOpponent"
+          >
             Change Opponent
           </button>
         </div>
       </section>
 
       <noscript>
-        <p class="noscript-warning">
+        <p class="noscript-warning" data-i18n="noscript.warning">
           Please enable JavaScript to play Tic-Tac-Toe.
         </p>
       </noscript>

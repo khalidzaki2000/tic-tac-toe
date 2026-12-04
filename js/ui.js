@@ -1,6 +1,7 @@
 import { PLAYERS } from "./game.js";
 import { launchFireworks } from "./fireworks.js";
 import { celebrateSnowman, resetSnowmanCelebration } from "./snowman.js";
+import { getLanguage, t } from "./i18n.js";
 
 const menuView = document.getElementById("menu-view");
 const gameView = document.getElementById("game-view");
@@ -12,6 +13,9 @@ const modeButtons = Array.from(
 const difficultyButtons = Array.from(
   document.querySelectorAll('[data-action="select-difficulty"]'),
 );
+const languageButtons = Array.from(
+  document.querySelectorAll('[data-action="select-language"]'),
+);
 const cells = Array.from(document.querySelectorAll(".cell[data-index]"));
 
 let celebratedThisGame = false;
@@ -19,23 +23,29 @@ let celebratedThisGame = false;
 function getStatusText(game, isAiThinking) {
   if (game.winner) {
     if (game.mode === "pvc" && game.winner === PLAYERS.O) {
-      return "Computer wins!";
+      return t("game.status.computerWins");
     }
-    return `Player ${game.winner} wins!`;
+    return t("game.status.playerWins", { player: game.winner });
   }
 
   if (game.isDraw) {
-    return "It's a draw!";
+    return t("game.status.draw");
   }
 
   if (isAiThinking) {
-    return "Computer is thinking...";
+    return t("game.status.computerThinking");
   }
 
-  return `Player ${game.currentPlayer}'s turn`;
+  return t("game.status.playerTurn", { player: game.currentPlayer });
 }
 
 export function render(appState) {
+  languageButtons.forEach((btn) => {
+    const isSelected = btn.dataset.language === getLanguage();
+    btn.classList.toggle("btn--active", isSelected);
+    btn.setAttribute("aria-pressed", String(isSelected));
+  });
+
   const isMenu = appState.view === "menu";
   menuView.hidden = !isMenu;
   gameView.hidden = isMenu;

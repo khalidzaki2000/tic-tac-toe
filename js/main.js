@@ -7,9 +7,9 @@ import {
   replaceHistoryState,
 } from "./history.js";
 import { initSnowman } from "./snowman.js";
+import { applyTranslations, setLanguage } from "./i18n.js";
 
 const AI_DELAY_MS = 300;
-const appRoot = document.getElementById("app");
 
 let appState = createMenuState();
 let aiTimerId = null;
@@ -147,7 +147,12 @@ function handleCellClick(index) {
 function handleAppClick(event) {
   const actionBtn = event.target.closest("[data-action]");
   if (actionBtn) {
-    const { action, mode, difficulty } = actionBtn.dataset;
+    const { action, mode, difficulty, language } = actionBtn.dataset;
+    if (action === "select-language" && language) {
+      setLanguage(language);
+      render(appState);
+      return;
+    }
     if (action === "select-mode" && mode) selectMode(mode);
     if (action === "select-difficulty" && difficulty)
       selectDifficulty(difficulty);
@@ -170,7 +175,8 @@ function handlePopState(savedState) {
 }
 
 function init() {
-  appRoot.addEventListener("click", handleAppClick);
+  applyTranslations();
+  document.addEventListener("click", handleAppClick);
   initHistory(handlePopState);
   replaceHistoryState(cloneState(appState));
   render(appState);
