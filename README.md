@@ -1,6 +1,8 @@
 # Tic-Tac-Toe (JavaScript / HTML / CSS)
 
 A vanilla JavaScript Tic-Tac-Toe web application built from scratch for the Programmfabrik Frontend Developer assignment, featuring a winter/Christmas theme, an unbeatable Minimax AI, browser History API navigation, accessibility support, and multi-language internationalization (EN / DE).
+**Live Demo:** [https://khalidzaki2000.github.io/tic-tac-toe/](https://khalidzaki2000.github.io/tic-tac-toe/)
+
 
 ## Assignment Requirements Checklist
 
